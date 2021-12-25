@@ -225,8 +225,14 @@ cat <<< a :  here-string 리디렉션 --- 미구현. syntax error 처리
 입력: cat | < nonexist  
 출력: "No such file or.." 출력. cat은 단 한줄의 입력만 받음. 종료코드 1  
 
+입력: cat > outfile | <nonexist  
+출력: "No such file or.." 출력. cat은 EOF까지 입력을 받고 outfile에 저장. 종료코드 1  
+
+입력: cat > outfile | <exist  
+출력: cat은 EOF까지 입력을 받고 outfile에 저장. 종료코드 0  
+
 입력: cat > outfile | echo aa  
-출력: 화면에 aa 출력. cat은 단 EOF까지 입력을 받고 outfile에 저장.  
+출력: 화면에 aa 출력. cat은 EOF까지 입력을 받고 outfile에 저장.  
 
 입력: cat < infile | cat > outfile  
 출력: (infile이 읽기권한있는 파일인경우) infile의 내용을 outfile에 저장  
