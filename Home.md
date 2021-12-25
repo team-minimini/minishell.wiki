@@ -396,6 +396,12 @@ export | grep OLDPWD --- a 출력
 입력: echo aa |<exist  
 출력: 아무것도 출력되지 않음. 종료코드 0  
 
+입력: <nonexist | echo aa  
+출력: "no such file or.."와 aa 출력. 종료코드 0  
+
+입력: <exist | echo aa  
+출력: aa 출력. 종료코드 0  
+
 
 ### 중첩 쉘
  매 bash 실행시마다 $SHLVL 1씩 증가  
