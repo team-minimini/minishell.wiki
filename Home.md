@@ -281,9 +281,6 @@ cat <<< a :  here-string 리디렉션 --- 미구현. syntax error 처리
 입력: cd libft/../../minishell/././libft/.  
 출력: libft로 이동  
 
-입력: cd .. > outfile  
-출력: 현재디렉토리에 outfile 생성, 상위디렉토리로 이동  
-
 입력: cd  
 출력: $HOME으로 이동  
 
@@ -364,6 +361,17 @@ export | grep OLDPWD --- a 출력
 출력: "exit\nexit: 922..: numeric argument required"출력. exit 수행. 종료코드 255  
 
 
+### 빌트인 with 리디렉션
+
+입력: cd .. > outfile  
+출력: 현재디렉토리에 outfile 생성, 상위디렉토리로 이동  
+
+입력: echo aa <nonexist  
+출력: "no such file or.."출력. 종료코드 1  
+
+입력: echo aa <exist
+출력: aa 출력. 종료코드 0  
+
 
 ### 빌트인 with 파이프
 
@@ -381,6 +389,12 @@ export | grep OLDPWD --- a 출력
 
 입력: export xx=yy | echo $xx  
 출력: 빈라인 출력. $xx 저장되지않음  
+
+입력: echo aa |<nonexist  
+출력: "no such file or.."출력. 종료코드 1  
+
+입력: echo aa |<exist  
+출력: 아무것도 출력되지 않음. 종료코드 0  
 
 
 ### 중첩 쉘
